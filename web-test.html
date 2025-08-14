@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ass-haabul-Qur'an - Islamic Learning App Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: #F5F5F5;
+            color: #333;
+        }
+        
+        .app-container {
+            max-width: 400px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1C6758, #009688);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .arabic-text {
+            font-size: 18px;
+            margin-top: 10px;
+            text-align: center;
+            direction: rtl;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .welcome-card {
+            background: white;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .welcome-title {
+            color: #1C6758;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card {
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-decoration: none;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .feature-card.quran { background: #1C6758; }
+        .feature-card.duas { background: #009688; }
+        .feature-card.courses { background: #FF9800; }
+        .feature-card.prayer { background: #9C27B0; }
+        
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .feature-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .daily-ayah {
+            background: white;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .ayah-title {
+            color: #1C6758;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .ayah-arabic {
+            font-size: 24px;
+            color: #1C6758;
+            margin-bottom: 10px;
+            line-height: 1.6;
+            direction: rtl;
+        }
+        
+        .ayah-translation {
+            font-style: italic;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        .ayah-reference {
+            color: #1C6758;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .demo-screens {
+            display: none;
+            padding: 20px;
+        }
+        
+        .demo-screens.active {
+            display: block;
+        }
+        
+        .back-button {
+            background: #1C6758;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        .demo-card {
+            background: white;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .demo-card h3 {
+            color: #1C6758;
+            margin-bottom: 8px;
+        }
+        
+        .demo-card .arabic {
+            font-size: 18px;
+            direction: rtl;
+            color: #1C6758;
+            margin: 8px 0;
+        }
+        
+        .demo-card .translation {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .status-bar {
+            background: #1C6758;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            📱 Ass-haabul-Qur'an React Native App Demo
+        </div>
+        
+        <!-- Home Screen -->
+        <div id="home" class="screen">
+            <div class="header">
+                <h1>Ass-haabul-Qur'an</h1>
+                <p>Islamic Learning App</p>
+                <div class="arabic-text">السلام عليكم ورحمة الله وبركاته</div>
+            </div>
+            
+            <div class="content">
+                <div class="welcome-card">
+                    <div class="welcome-title">Welcome to Islamic Learning</div>
+                    <p>Discover the beauty of Islam through authentic teachings, Quranic verses, duas, and comprehensive courses.</p>
+                </div>
+                
+                <div class="features-grid">
+                    <a href="#" class="feature-card quran" onclick="showScreen('quran')">
+                        <span class="feature-icon">📖</span>
+                        <div class="feature-title">Quran</div>
+                        <div>Read & Listen</div>
+                    </a>
+                    
+                    <a href="#" class="feature-card duas" onclick="showScreen('duas')">
+                        <span class="feature-icon">🤲</span>
+                        <div class="feature-title">Duas</div>
+                        <div>Daily Prayers</div>
+                    </a>
+                    
+                    <a href="#" class="feature-card courses" onclick="showScreen('courses')">
+                        <span class="feature-icon">🎓</span>
+                        <div class="feature-title">Courses</div>
+                        <div>Learn & Grow</div>
+                    </a>
+                    
+                    <a href="#" class="feature-card prayer" onclick="showScreen('prayer')">
+                        <span class="feature-icon">🕌</span>
+                        <div class="feature-title">Prayer Times</div>
+                        <div>Stay Connected</div>
+                    </a>
+                </div>
+                
+                <div class="daily-ayah">
+                    <div class="ayah-title">Daily Ayah</div>
+                    <div class="ayah-arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+                    <div class="ayah-translation">"Indeed, with hardship comes ease."</div>
+                    <div class="ayah-reference">- Quran 94:6</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quran Screen -->
+        <div id="quran" class="demo-screens">
+            <div class="header" style="background: #1C6758;">
+                <h1>Quran Reader</h1>
+            </div>
+            <div class="content">
+                <button class="back-button" onclick="showScreen('home')">← Back to Home</button>
+                
+                <div class="demo-card">
+                    <h3>Al-Fatiha (الفاتحة)</h3>
+                    <div class="translation">The Opening - 7 verses</div>
+                </div>
+                
+                <div class="demo-card">
+                    <h3>Al-Baqarah (البقرة)</h3>
+                    <div class="translation">The Cow - 286 verses</div>
+                </div>
+                
+                <div class="demo-card">
+                    <h3>Ali Imran (آل عمران)</h3>
+                    <div class="translation">Family of Imran - 200 verses</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Duas Screen -->
+        <div id="duas" class="demo-screens">
+            <div class="header" style="background: #009688;">
+                <h1>Daily Duas</h1>
+            </div>
+            <div class="content">
+                <button class="back-button" onclick="showScreen('home')">← Back to Home</button>
+                
+                <div class="demo-card">
+                    <h3>Before Eating</h3>
+                    <div class="arabic">بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ</div>
+                    <div class="translation">In the name of Allah and with the blessings of Allah.</div>
+                </div>
+                
+                <div class="demo-card">
+                    <h3>After Eating</h3>
+                    <div class="arabic">الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا</div>
+                    <div class="translation">Praise be to Allah Who has fed us and given us drink.</div>
+                </div>
+                
+                <div class="demo-card">
+                    <h3>Before Sleeping</h3>
+                    <div class="arabic">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</div>
+                    <div class="translation">In Your name, O Allah, I die and I live.</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Courses Screen -->
+        <div id="courses" class="demo-screens">
+            <div class="header" style="background: #FF9800;">
+                <h1>Islamic Courses</h1>
+            </div>
+            <div class="content">
+                <button class="back-button" onclick="showScreen('home')">← Back to Home</button>
+                
+                <div class="demo-card">
+                    <h3>Tajweed Mastery</h3>
+                    <div class="translation">Duration: 12 weeks • Students: 1,247</div>
+                </div>
+                
+                <div class="demo-card">
+                    <h3>Quran Memorization</h3>
+                    <div class="translation">Duration: 24 weeks • Students: 892</div>
+                </div>
+                
+                <div class="demo-card">
+                    <h3>Tafseer Studies</h3>
+                    <div class="translation">Duration: 20 weeks • Students: 654</div>
+                </div>
+                
+                <div class="demo-card">
+                    <h3>Arabic Language</h3>
+                    <div class="translation">Duration: 18 weeks • Students: 1,156</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Prayer Times Screen -->
+        <div id="prayer" class="demo-screens">
+            <div class="header" style="background: #9C27B0;">
+                <h1>Prayer Times</h1>
+            </div>
+            <div class="content">
+                <button class="back-button" onclick="showScreen('home')">← Back to Home</button>
+                
+                <div class="demo-card" style="text-align: center; background: #F8F9FA;">
+                    <p>📍 Current Location: Your City</p>
+                </div>
+                
+                <div class="demo-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h3>Fajr (الفجر)</h3>
+                        </div>
+                        <div style="font-weight: bold; color: #1C6758;">5:30 AM</div>
+                    </div>
+                </div>
+                
+                <div class="demo-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h3>Dhuhr (الظهر)</h3>
+                        </div>
+                        <div style="font-weight: bold; color: #1C6758;">12:45 PM</div>
+                    </div>
+                </div>
+                
+                <div class="demo-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h3>Asr (العصر)</h3>
+                        </div>
+                        <div style="font-weight: bold; color: #1C6758;">4:20 PM</div>
+                    </div>
+                </div>
+                
+                <div class="demo-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h3>Maghrib (المغرب)</h3>
+                        </div>
+                        <div style="font-weight: bold; color: #1C6758;">6:55 PM</div>
+                    </div>
+                </div>
+                
+                <div class="demo-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h3>Isha (العشاء)</h3>
+                        </div>
+                        <div style="font-weight: bold; color: #1C6758;">8:15 PM</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showScreen(screenName) {
+            // Hide all screens
+            document.getElementById('home').style.display = 'none';
+            const demoScreens = document.querySelectorAll('.demo-screens');
+            demoScreens.forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            if (screenName === 'home') {
+                document.getElementById('home').style.display = 'block';
+            } else {
+                document.getElementById(screenName).classList.add('active');
+            }
+        }
+        
+        // Initialize app
+        showScreen('home');
+        
+        // Add some interactivity
+        console.log('🕌 Ass-haabul-Qur\'an Islamic Learning App Demo Loaded!');
+        console.log('✨ This is a web demonstration of the React Native app we created');
+        console.log('📱 The real app would run on mobile devices with full functionality');
+    </script>
+</body>
+</html>
